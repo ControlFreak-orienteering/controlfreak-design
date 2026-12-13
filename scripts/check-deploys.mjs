@@ -8,6 +8,10 @@
 // Sites published before they had version.json are read from Lovable's own script in the
 // start page instead, which names the published commit in `data-commit-sha`.
 //
+// It also warns when Lovable's script has click tracking or session recording switched on
+// (see `trackingOn`). Neither should be: click tracking was found on in every app on
+// 2026-12-13 without anyone having noticed, and Henrik is switching it off.
+//
 // A site counts as current when the newer commits on `main` only touch files that are not
 // part of the build (see NOT_BUILT), such as the work-in-progress table the bot updates.
 import { execFileSync } from "node:child_process";
@@ -69,6 +73,26 @@ export function lovableCommit(html) {
   return html.match(/data-commit-sha="([0-9a-f]{40})"/)?.[1] ?? null;
 }
 
+/**
+ * What Lovable's injected script records in a page beyond page views, read from the
+ * attributes on its script tag.
+ *
+ * - `data-autocapture="1"`: every click on a button, link or field ("Click tracking" in
+ *   the project's settings in Lovable).
+ * - `data-replay-sample-rate` or `data-replay-crash-sample-rate` above 0: recordings of
+ *   whole sessions. Any other `data-replay` attribute does not switch it on.
+ *
+ * @param {string} html - The start page.
+ * @returns {string[]} What is switched on, empty when nothing is.
+ */
+export function trackingOn(html) {
+  const on = [];
+  if (/\sdata-autocapture="1"/.test(html)) on.push("click tracking");
+  const rates = html.matchAll(/\sdata-replay-(?:crash-)?sample-rate="([^"]*)"/g);
+  if ([...rates].some(([, rate]) => Number(rate) > 0)) on.push("session recording");
+  return on;
+}
+
 function gh(...args) {
   return JSON.parse(execFileSync("gh", ["api", ...args], { stdio: ["ignore", "pipe", "pipe"] }));
 }
@@ -80,16 +104,23 @@ function fetchFresh(host, path) {
 
 async function checkApp({ host, repo }) {
   let deployed = null;
+  let html = null;
+  try {
+    const page = await fetchFresh(host, "/");
+    if (page.ok) html = await page.text();
+  } catch {
+    // Unreachable: reported below as not checked.
+  }
   try {
     const response = await fetchFresh(host, "/version.json");
     const type = response.headers.get("content-type") ?? "";
     if (response.ok && type.includes("json")) deployed = await response.json();
-    if (!deployed) {
-      const commit = lovableCommit(await (await fetchFresh(host, "/")).text());
-      if (commit) deployed = { commit, source: "Lovable" };
-    }
   } catch {
     // Unreachable: reported below as no version.json.
+  }
+  if (!deployed && html) {
+    const commit = lovableCommit(html);
+    if (commit) deployed = { commit, source: "Lovable" };
   }
   const main = gh(`repos/${ORG}/${repo}/commits/main`).sha;
   let compare = null;
@@ -100,7 +131,8 @@ async function checkApp({ host, repo }) {
       compare = null;
     }
   }
-  return { host, deployed, ...deployStatus(deployed, main, compare) };
+  const tracking = html === null ? null : trackingOn(html);
+  return { host, deployed, tracking, ...deployStatus(deployed, main, compare) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
@@ -112,6 +144,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
         ? ` (from ${r.deployed.source}'s script)`
         : "";
     console.log(`${r.ok ? "✓" : "✗"} ${r.host.padEnd(24)} ${r.text}${when}`);
+    if (r.tracking === null) {
+      console.log(`  ! start page not read, click tracking not checked`);
+    } else if (r.tracking.length > 0) {
+      console.log(`  ! ${r.tracking.join(" and ")} is on in Lovable; switch it off in the project`);
+    }
   }
-  process.exitCode = results.every((r) => r.ok) ? 0 : 1;
+  process.exitCode = results.every((r) => r.ok && r.tracking?.length === 0) ? 0 : 1;
 }

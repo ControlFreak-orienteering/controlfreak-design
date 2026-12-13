@@ -262,6 +262,11 @@ It prints one line per app, ✓ or ✗. A site counts as current when the newer 
 `main` only change files that are not built, such as `.github/` and `WORK_IN_PROGRESS.md`.
 The apps and their repositories are listed in `APPS` at the top of the script.
 
+Under an app's line it warns when Lovable's script on the site has click tracking or session
+recording switched on, or when the start page could not be read. Click tracking is a setting
+in each Lovable project (**Click tracking**) and should be off. A warning also makes the
+script exit with 1.
+
 ## Changing the package
 
 - Versions follow semver. A changed colour is a minor version; a removed or renamed token
