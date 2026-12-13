@@ -9,7 +9,8 @@ This repository is **public**. Never commit secrets, keys or user data.
 - Exceptions, all shared by the apps so they work the same everywhere: the start screen
   (`src/splash/`), the credit with the authors' GitHub links (`src/credits/`), the family
   header and footer (`src/family/`), the language core (`src/i18n/`), the feedback form
-  and its sender (`src/feedback/`) and the QR camera (`src/qr-camera/`), with their texts
+  and its sender (`src/feedback/`), the QR camera (`src/qr-camera/`) and the letters
+  and font of the PDFs the apps draw (`src/pdf-text/`), with their texts
   in the family's five languages. They are TypeScript and React, built to `dist/`, which
   is committed. React is a peer dependency only; anything else a part needs (e.g. jsQR
   for the QR camera) is passed in by the app, so the package gains no dependency.

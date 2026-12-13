@@ -358,6 +358,25 @@ import { FamilyFooter, FamilyHeader, FamilyName } from "controlfreak-design/fami
   `familyAppUrl(app, lang)` an app's start page in that language (the app menu links there, so
   the chosen language follows between the apps).
 
+## Text in PDFs
+
+jsPDF's built-in Helvetica has only the Windows-1252 letters, so a Czech "č" or a Polish "ł"
+needs a font in the file. `assets/fonts/pdf-sans-regular.ttf` and `-bold.ttf` are Nunito Sans
+with the Latin and Cyrillic letters, 62 kB each, made by `scripts/gen-pdf-fonts.py`.
+
+```ts
+import { addPdfFont, loadPdfFont, needsPdfFont, pdfText } from "controlfreak-design/pdf-text";
+import bold from "controlfreak-design/assets/fonts/pdf-sans-bold.ttf?url";
+import regular from "controlfreak-design/assets/fonts/pdf-sans-regular.ttf?url";
+
+// Only when a text needs it, so that other files stay small and nothing more is fetched.
+if (names.some(needsPdfFont)) addPdfFont(pdf, await loadPdfFont({ regular, bold }));
+pdf.setFont("helvetica", "bold"); // now Nunito Sans
+pdf.text(pdfText(pdf, name), 15, 20);
+```
+
+`pdfText` writes a letter the document's font lacks without its accent, or as "?".
+
 ## Feedback
 
 `controlfreak-design/feedback` is the form every app shows behind the header's feedback

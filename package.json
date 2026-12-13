@@ -48,6 +48,10 @@
       "types": "./dist/family/index.d.ts",
       "default": "./dist/family/index.js"
     },
+    "./pdf-text": {
+      "types": "./dist/pdf-text/index.d.ts",
+      "default": "./dist/pdf-text/index.js"
+    },
     "./family.css": "./css/family.css",
     "./feedback": {
       "types": "./dist/feedback/index.d.ts",
