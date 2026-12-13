@@ -1,8 +1,8 @@
 /**
  * The family's languages, shared by every app under controlfreak.se.
  *
- * Five languages: Swedish is the source, every text is written in Swedish first and
- * translated into English, Norwegian (bokmål), Finnish and Czech. The orienteering
+ * Six languages: Swedish is the source, every text is written in Swedish first and
+ * translated into English, Norwegian (bokmål), Finnish, Czech and French. The orienteering
  * terms of each language are listed in docs/orienteering-terms.md in this repository.
  *
  * This module holds only what every app needs in the same way: the codes, the names,
@@ -11,7 +11,7 @@
  * of declaring them.
  */
 /** A language of the family, by its code. */
-export type Lang = "sv" | "en" | "no" | "fi" | "cs";
+export type Lang = "sv" | "en" | "no" | "fi" | "cs" | "fr";
 /** The languages in the order pickers show them. Swedish is the source. */
 export declare const LANGS: readonly Lang[];
 /** The language the apps are written in. */

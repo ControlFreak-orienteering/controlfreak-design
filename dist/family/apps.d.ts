@@ -37,7 +37,7 @@ export declare function familyHubUrl(lang: Lang): string;
  * An app's start page in a language, e.g. `https://run.controlfreak.se/en`, so that the
  * language chosen in one app follows to the next: each app remembers its own choice per
  * subdomain, and without the language in the address the visitor lands in another one.
- * Every app in the family serves `/en`, `/no`, `/fi` and `/cs`.
+ * Every app in the family serves `/en`, `/no`, `/fi`, `/cs` and `/fr`.
  */
 export declare function familyAppUrl(app: FamilyApp, lang: Lang): string;
 /** The app with a given id; the hub is not among the apps. */

@@ -1,8 +1,8 @@
 /**
  * The family's languages, shared by every app under controlfreak.se.
  *
- * Five languages: Swedish is the source, every text is written in Swedish first and
- * translated into English, Norwegian (bokmål), Finnish and Czech. The orienteering
+ * Six languages: Swedish is the source, every text is written in Swedish first and
+ * translated into English, Norwegian (bokmål), Finnish, Czech and French. The orienteering
  * terms of each language are listed in docs/orienteering-terms.md in this repository.
  *
  * This module holds only what every app needs in the same way: the codes, the names,
@@ -11,7 +11,7 @@
  * of declaring them.
  */
 /** The languages in the order pickers show them. Swedish is the source. */
-export const LANGS = ["sv", "en", "no", "fi", "cs"];
+export const LANGS = ["sv", "en", "no", "fi", "cs", "fr"];
 /** The language the apps are written in. */
 export const SOURCE_LANG = "sv";
 /** Each language's name in that language, as language pickers do. */
@@ -21,9 +21,17 @@ export const LANG_LABELS = {
     no: "Norsk",
     fi: "Suomi",
     cs: "Čeština",
+    fr: "Français",
 };
 /** The code in `<html lang>` and `hreflang`. Norwegian is written in bokmål, `nb`. */
-export const HTML_LANG = { sv: "sv", en: "en", no: "nb", fi: "fi", cs: "cs" };
+export const HTML_LANG = {
+    sv: "sv",
+    en: "en",
+    no: "nb",
+    fi: "fi",
+    cs: "cs",
+    fr: "fr",
+};
 /** The locale for dates, numbers and sorting (`Intl`, `localeCompare`). */
 export const LOCALE_TAG = {
     sv: "sv-SE",
@@ -31,6 +39,7 @@ export const LOCALE_TAG = {
     no: "nb-NO",
     fi: "fi-FI",
     cs: "cs-CZ",
+    fr: "fr-FR",
 };
 /** The Open Graph locale (`og:locale`), which wants language_TERRITORY. */
 export const OG_LOCALE = {
@@ -39,6 +48,7 @@ export const OG_LOCALE = {
     no: "nb_NO",
     fi: "fi_FI",
     cs: "cs_CZ",
+    fr: "fr_FR",
 };
 /** Each language's address. Swedish is the start page, the others one segment below. */
 export const LANG_PATHS = {
@@ -47,6 +57,7 @@ export const LANG_PATHS = {
     no: "/no",
     fi: "/fi",
     cs: "/cs",
+    fr: "/fr",
 };
 /** Whether a value is one of the family's language codes. */
 export function isLang(value) {
@@ -80,6 +91,7 @@ const BROWSER_TAGS = {
     no: "no",
     fi: "fi",
     cs: "cs",
+    fr: "fr",
 };
 /**
  * The first of the family's languages in a browser's language list (e.g.

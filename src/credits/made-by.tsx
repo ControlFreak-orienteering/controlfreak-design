@@ -17,6 +17,7 @@ const TEXTS: Record<Lang, { madeBy: string; and: string; onGitHub: string }> = {
   no: { madeBy: "Laget av", and: "og", onGitHub: "{name} på GitHub" },
   fi: { madeBy: "Tekijät", and: "ja", onGitHub: "{name} GitHubissa" },
   cs: { madeBy: "Vytvořili", and: "a", onGitHub: "{name} na GitHubu" },
+  fr: { madeBy: "Créé par", and: "et", onGitHub: "{name} sur GitHub" },
 };
 
 /** GitHub's mark (Octicons `mark-github`, MIT), drawn in the text's colour. */

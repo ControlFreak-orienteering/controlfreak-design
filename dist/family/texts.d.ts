@@ -1,4 +1,4 @@
-/** The header's and footer's own texts, in the family's five languages. */
+/** The header's and footer's own texts, in the family's six languages. */
 import type { Lang } from "../i18n/index.js";
 export type FamilyTexts = {
     /** The app switcher's button and heading. */

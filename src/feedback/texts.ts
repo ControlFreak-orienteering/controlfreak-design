@@ -1,4 +1,4 @@
-/** The feedback form's texts, in the family's five languages. */
+/** The feedback form's texts, in the family's six languages. */
 
 import type { Lang } from "../i18n/index.js";
 
@@ -91,5 +91,19 @@ export const FEEDBACK_TEXTS: Record<Lang, FeedbackTexts> = {
     thanks: "Děkujeme! Vaši zpětnou vazbu jsme obdrželi.",
     close: "Zavřít",
     failed: "Zpětnou vazbu se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu.",
+  },
+  fr: {
+    title: "Envoyer un avis",
+    intro:
+      "Dites-nous ce qui pose problème, ce qui vous manque ou ce qui vous plaît. Seul ce que vous écrivez ici est envoyé.",
+    message: "Message",
+    name: "Nom (facultatif)",
+    email: "E-mail (facultatif, si vous souhaitez une réponse)",
+    cancel: "Annuler",
+    send: "Envoyer",
+    sending: "Envoi…",
+    thanks: "Merci ! Nous avons bien reçu votre avis.",
+    close: "Fermer",
+    failed: "L'avis n'a pas pu être envoyé. Vérifiez la connexion et réessayez.",
   },
 };

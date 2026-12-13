@@ -285,7 +285,7 @@ import { MadeBy } from "controlfreak-design/credits";
 <MadeBy lang="en" className="text-xs text-muted-foreground" />;
 ```
 
-- `lang` is one of the family's languages, `sv` (the default), `en`, `no`, `fi` or `cs`;
+- `lang` is one of the family's languages, `sv` (the default), `en`, `no`, `fi`, `cs` or `fr`;
   the texts are in the package.
 - It takes the colour and size of the surrounding text; `className` styles it.
 - `AUTHORS` is the list of names and GitHub accounts, for an app that needs them
@@ -293,20 +293,20 @@ import { MadeBy } from "controlfreak-design/credits";
 
 ## Languages
 
-The family's five languages, so every app says the same codes, names and tags and
+The family's six languages, so every app says the same codes, names and tags and
 matches a browser's language list the same way. Each app keeps its own texts.
 
 ```ts
 import { LANGS, LANG_LABELS, HTML_LANG, langPath, resolveLang } from "controlfreak-design/i18n";
 
-const lang = resolveLang(navigator.languages, localStorage.getItem("lang")); // "sv" | "en" | "no" | "fi" | "cs"
+const lang = resolveLang(navigator.languages, localStorage.getItem("lang")); // "sv" | "en" | "no" | "fi" | "cs" | "fr"
 langPath("en", "help"); // "/en/help"; Swedish is the start page, "/help"
 ```
 
 - `Lang`, `LANGS` (in picker order, Swedish first) and `SOURCE_LANG` (`sv`).
 - `LANG_LABELS` (each name in its own language), `HTML_LANG` (`<html lang>` and
   `hreflang`; Norwegian is `nb`), `LOCALE_TAG` (`Intl`), `OG_LOCALE` (Open Graph) and
-  `LANG_PATHS` (`/`, `/en`, `/no`, `/fi`, `/cs`).
+  `LANG_PATHS` (`/`, `/en`, `/no`, `/fi`, `/cs`, `/fr`).
 - `isLang`, `langPath`, `langForPath`, `matchBrowserLang`, `browserLanguages` and
   `resolveLang` (a stored choice wins, then the browser's list in order, then a fallback
   that is Swedish unless the app says otherwise).
@@ -354,7 +354,7 @@ import { FamilyFooter, FamilyHeader, FamilyName } from "controlfreak-design/fami
 - The look is plain CSS on the apps' own tokens (`--card`, `--foreground`, `--border`,
   `--muted`, `--primary`, `--accent`), so it follows the app's palette, light or dark.
 - `FAMILY_APPS` is the list the switcher shows, with each app's address and one-line
-  description in the five languages; `familyHubUrl(lang)` is the hub's page and
+  description in the six languages; `familyHubUrl(lang)` is the hub's page and
   `familyAppUrl(app, lang)` an app's start page in that language (the app menu links there, so
   the chosen language follows between the apps).
 
@@ -390,7 +390,7 @@ button, with `controlfreak-design/feedback.css` for its look (on the app's token
   replaces the default text, e.g. to say what the app never sends.
 - `sendFeedback(app, feedback)` posts to the family's feedback page
   (`FEEDBACK_ENDPOINT`); `feedbackBody` is the request body.
-- `FEEDBACK_TEXTS` has the form's texts in the five languages.
+- `FEEDBACK_TEXTS` has the form's texts in the six languages.
 
 ## QR camera
 
@@ -404,7 +404,7 @@ scanners. Each app keeps its `<video>`, layout and what it does with a code.
   dependency on it. `onCode(text, capturedAt)` returns `true` to stop; `capturedAt` is
   when the picture was taken.
 - `CameraProblem`, `cameraAvailability`, `cameraProblemFrom` and `CAMERA_PROBLEM_TEXTS`
-  say why the camera could not be used, in the five languages.
+  say why the camera could not be used, in the six languages.
 
 ## License
 

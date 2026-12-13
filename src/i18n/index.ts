@@ -1,8 +1,8 @@
 /**
  * The family's languages, shared by every app under controlfreak.se.
  *
- * Five languages: Swedish is the source, every text is written in Swedish first and
- * translated into English, Norwegian (bokmål), Finnish and Czech. The orienteering
+ * Six languages: Swedish is the source, every text is written in Swedish first and
+ * translated into English, Norwegian (bokmål), Finnish, Czech and French. The orienteering
  * terms of each language are listed in docs/orienteering-terms.md in this repository.
  *
  * This module holds only what every app needs in the same way: the codes, the names,
@@ -12,10 +12,10 @@
  */
 
 /** A language of the family, by its code. */
-export type Lang = "sv" | "en" | "no" | "fi" | "cs";
+export type Lang = "sv" | "en" | "no" | "fi" | "cs" | "fr";
 
 /** The languages in the order pickers show them. Swedish is the source. */
-export const LANGS: readonly Lang[] = ["sv", "en", "no", "fi", "cs"];
+export const LANGS: readonly Lang[] = ["sv", "en", "no", "fi", "cs", "fr"];
 
 /** The language the apps are written in. */
 export const SOURCE_LANG: Lang = "sv";
@@ -27,10 +27,18 @@ export const LANG_LABELS: Record<Lang, string> = {
   no: "Norsk",
   fi: "Suomi",
   cs: "Čeština",
+  fr: "Français",
 };
 
 /** The code in `<html lang>` and `hreflang`. Norwegian is written in bokmål, `nb`. */
-export const HTML_LANG: Record<Lang, string> = { sv: "sv", en: "en", no: "nb", fi: "fi", cs: "cs" };
+export const HTML_LANG: Record<Lang, string> = {
+  sv: "sv",
+  en: "en",
+  no: "nb",
+  fi: "fi",
+  cs: "cs",
+  fr: "fr",
+};
 
 /** The locale for dates, numbers and sorting (`Intl`, `localeCompare`). */
 export const LOCALE_TAG: Record<Lang, string> = {
@@ -39,6 +47,7 @@ export const LOCALE_TAG: Record<Lang, string> = {
   no: "nb-NO",
   fi: "fi-FI",
   cs: "cs-CZ",
+  fr: "fr-FR",
 };
 
 /** The Open Graph locale (`og:locale`), which wants language_TERRITORY. */
@@ -48,6 +57,7 @@ export const OG_LOCALE: Record<Lang, string> = {
   no: "nb_NO",
   fi: "fi_FI",
   cs: "cs_CZ",
+  fr: "fr_FR",
 };
 
 /** Each language's address. Swedish is the start page, the others one segment below. */
@@ -57,6 +67,7 @@ export const LANG_PATHS: Record<Lang, string> = {
   no: "/no",
   fi: "/fi",
   cs: "/cs",
+  fr: "/fr",
 };
 
 /** Whether a value is one of the family's language codes. */
@@ -93,6 +104,7 @@ const BROWSER_TAGS: Record<string, Lang> = {
   no: "no",
   fi: "fi",
   cs: "cs",
+  fr: "fr",
 };
 
 /**
