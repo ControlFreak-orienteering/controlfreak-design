@@ -81,7 +81,7 @@ test("the switcher lists every app and the hub", () => {
     ["controlfreak", "event", "startklocka", "live", "run", "diff", "convert"],
   );
   for (const app of FAMILY_APPS) {
-    for (const lang of ["sv", "en", "no", "fi", "cs"]) assert.equal(typeof app.what[lang], "string");
+    for (const lang of ["sv", "en", "no", "fi", "cs", "fr"]) assert.equal(typeof app.what[lang], "string");
   }
   assert.equal(familyHubUrl("sv"), "https://controlfreak.se");
   assert.equal(familyHubUrl("cs"), "https://controlfreak.se/cs");

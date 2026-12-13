@@ -11,7 +11,7 @@ This repository is **public**. Never commit secrets, keys or user data.
   header and footer (`src/family/`), the language core (`src/i18n/`), the feedback form
   and its sender (`src/feedback/`), the QR camera (`src/qr-camera/`) and the letters
   and font of the PDFs the apps draw (`src/pdf-text/`), with their texts
-  in the family's five languages. They are TypeScript and React, built to `dist/`, which
+  in the family's six languages. They are TypeScript and React, built to `dist/`, which
   is committed. React is a peer dependency only; anything else a part needs (e.g. jsQR
   for the QR camera) is passed in by the app, so the package gains no dependency.
 - `icons.js` is a dependency-free helper the apps' servers use to serve the

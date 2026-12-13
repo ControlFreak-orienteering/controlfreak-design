@@ -1,4 +1,4 @@
-/** The feedback form's texts, in the family's five languages. */
+/** The feedback form's texts, in the family's six languages. */
 import type { Lang } from "../i18n/index.js";
 export type FeedbackTexts = {
     /** The dialog's title and the header button's label. */

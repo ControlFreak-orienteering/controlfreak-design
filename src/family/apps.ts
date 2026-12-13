@@ -52,6 +52,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Sett ut poster, skriv postbeskrivelser og skriv ut løypene.",
       fi: "Sijoita rastit, kirjoita rastimääritteet ja tulosta radat.",
       cs: "Rozmístěte kontroly, napište popisy kontrol a vytiskněte tratě.",
+      fr: "Placez les postes, rédigez les définitions des postes et imprimez les circuits.",
     },
   },
   {
@@ -67,6 +68,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Påmeldinger, trekning, brikkeavlesing og resultater.",
       fi: "Ilmoittautumiset, arvonta, korttien luku ja tulokset.",
       cs: "Přihlášky, losování, vyčítání čipů a výsledky.",
+      fr: "Inscriptions, tirage au sort, lecture des puces et résultats.",
     },
   },
   {
@@ -82,6 +84,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Startklokke: viser starttiden, piper før hver start og leser opp hvem som starter.",
       fi: "Lähtökello: näyttää lähtöajan, piippaa ennen jokaista lähtöä ja lukee lähtijät ääneen.",
       cs: "Startovní hodiny: ukazují čas startu, pípají před každým startem a čtou, kdo startuje.",
+      fr: "Horloge de départ : affiche l'heure de départ, bipe avant chaque départ et annonce qui part.",
     },
   },
   {
@@ -97,6 +100,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Liveresultater med mellomtider, passeringer og løpere i skogen, fra Event og Run.",
       fi: "Live-tulokset väliaikoineen, ohituksineen ja metsässä olevine suunnistajineen, Eventistä ja Runista.",
       cs: "Online výsledky s mezičasy, průchody a závodníky v lese, z Event a Run.",
+      fr: "Résultats en direct avec temps intermédiaires, passages et coureurs encore en forêt, depuis Event et Run.",
     },
   },
   {
@@ -112,6 +116,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Trening med virtuelle poster: skann QR-koden på kartet, så stempler telefonen med GPS.",
       fi: "Harjoittelu virtuaalirasteilla: skannaa kartan QR-koodi, niin puhelin leimaa GPS:llä.",
       cs: "Trénink s virtuálními kontrolami: naskenujte QR kód na mapě a telefon razí pomocí GPS.",
+      fr: "Entraînement avec des postes virtuels : scannez le code QR sur la carte et le téléphone poinçonne par GPS.",
     },
   },
   {
@@ -127,6 +132,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Sammenlign to versjoner av et orienteringskart og se hva som er endret.",
       fi: "Vertaile suunnistuskartan kahta versiota ja katso, mikä on muuttunut.",
       cs: "Porovnejte dvě verze orientační mapy a zjistěte, co se změnilo.",
+      fr: "Comparez deux versions d'une carte d'orientation et voyez ce qui a changé.",
     },
   },
   {
@@ -142,6 +148,7 @@ export const FAMILY_APPS: readonly FamilyApp[] = [
       no: "Konverter løypefiler mellom OCAD, Purple Pen, IOF XML og ControlFreak, og gjør kart om til bilder.",
       fi: "Muunna ratatiedostoja OCADin, Purple Penin, IOF XML:n ja ControlFreakin välillä ja karttoja kuviksi.",
       cs: "Převádějte soubory tratí mezi OCAD, Purple Pen, IOF XML a ControlFreak a mapy na obrázky.",
+      fr: "Convertissez des fichiers de circuits entre OCAD, Purple Pen, IOF XML et ControlFreak, et des cartes en images.",
     },
   },
 ];
@@ -161,7 +168,7 @@ export function familyHubUrl(lang: Lang): string {
  * An app's start page in a language, e.g. `https://run.controlfreak.se/en`, so that the
  * language chosen in one app follows to the next: each app remembers its own choice per
  * subdomain, and without the language in the address the visitor lands in another one.
- * Every app in the family serves `/en`, `/no`, `/fi` and `/cs`.
+ * Every app in the family serves `/en`, `/no`, `/fi`, `/cs` and `/fr`.
  */
 export function familyAppUrl(app: FamilyApp, lang: Lang): string {
   return `${app.url}${langPath(lang) === "/" ? "" : langPath(lang)}`;

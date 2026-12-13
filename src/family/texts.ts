@@ -1,4 +1,4 @@
-/** The header's and footer's own texts, in the family's five languages. */
+/** The header's and footer's own texts, in the family's six languages. */
 
 import type { Lang } from "../i18n/index.js";
 
@@ -104,5 +104,21 @@ export const TEXTS: Record<Lang, FamilyTexts> = {
     onFacebook: "ControlFreak na Facebooku",
     toStart: "Na úvodní stránku",
     thisApp: "Tato aplikace",
+  },
+  fr: {
+    apps: "Les applis",
+    allApps: "Toutes les applis",
+    language: "Langue",
+    darkMode: "Mode sombre",
+    lightMode: "Mode clair",
+    manual: "Manuel",
+    feedback: "Envoyer un avis",
+    menu: "Menu",
+    close: "Fermer",
+    licenses: "Licences",
+    version: "Version",
+    onFacebook: "ControlFreak sur Facebook",
+    toStart: "Vers la page d'accueil",
+    thisApp: "Cette appli",
   },
 };

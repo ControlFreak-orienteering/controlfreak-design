@@ -18,7 +18,7 @@ import {
 } from "../dist/i18n/index.js";
 
 test("every language has a name, an html tag, a locale, an Open Graph locale and a path", () => {
-  assert.deepEqual(LANGS, ["sv", "en", "no", "fi", "cs"]);
+  assert.deepEqual(LANGS, ["sv", "en", "no", "fi", "cs", "fr"]);
   for (const lang of LANGS) {
     for (const table of [LANG_LABELS, HTML_LANG, LOCALE_TAG, OG_LOCALE, LANG_PATHS]) {
       assert.equal(typeof table[lang], "string");
@@ -35,6 +35,7 @@ test("addresses: Swedish is the start page, the others one segment below", () =>
   assert.equal(langPath("en"), "/en");
   assert.equal(langPath("sv", "help"), "/help");
   assert.equal(langPath("cs", "/help"), "/cs/help");
+  assert.equal(langPath("fr"), "/fr");
   assert.equal(langForPath("/"), "sv");
   assert.equal(langForPath("/fi/"), "fi");
   assert.equal(langForPath("/resultat"), undefined);
@@ -43,6 +44,7 @@ test("addresses: Swedish is the start page, the others one segment below", () =>
 test("a browser's list is read in order, and a stored choice wins", () => {
   assert.equal(matchBrowserLang(["de", "sv-SE", "en"]), "sv");
   assert.equal(matchBrowserLang(["nn-NO"]), "no");
+  assert.equal(matchBrowserLang(["fr-CA", "en"]), "fr");
   assert.equal(matchBrowserLang(["de"]), undefined);
   assert.equal(resolveLang(["de"], null), "sv");
   assert.equal(resolveLang(["de"], null, "en"), "en");

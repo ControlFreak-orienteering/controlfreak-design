@@ -1,4 +1,4 @@
-/** What the camera problems say, in the family's five languages. */
+/** What the camera problems say, in the family's six languages. */
 export const CAMERA_PROBLEM_TEXTS = {
     sv: {
         insecure: "Kameran kan bara användas när sidan är öppnad med https.",
@@ -34,5 +34,12 @@ export const CAMERA_PROBLEM_TEXTS = {
         denied: "Fotoaparát není pro tuto stránku povolen. Povolte ho v nastavení stránky v prohlížeči a zkuste to znovu.",
         notFound: "Nebyl nalezen žádný fotoaparát.",
         failed: "Fotoaparát nešlo spustit. Možná ho používá jiná aplikace.",
+    },
+    fr: {
+        insecure: "La caméra ne peut être utilisée que lorsque la page est ouverte en https.",
+        unsupported: "Ce navigateur ne peut pas utiliser la caméra.",
+        denied: "La caméra n'est pas autorisée pour cette page. Autorisez la caméra dans les réglages du navigateur pour la page et réessayez.",
+        notFound: "Aucune caméra n'a été trouvée.",
+        failed: "La caméra n'a pas pu démarrer. Une autre appli l'utilise peut-être.",
     },
 };
