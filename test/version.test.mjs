@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { versionInfo, writeVersion } from "../scripts/write-version.mjs";
-import { deployStatus, isBuilt, lovableCommit } from "../scripts/check-deploys.mjs";
+import { deployStatus, isBuilt, lovableCommit, trackingOn } from "../scripts/check-deploys.mjs";
 
 const MAIN = "a".repeat(40);
 const OLD = "b".repeat(40);
@@ -63,4 +63,16 @@ test("the published commit can be read from Lovable's script in the page", () =>
   const page = `<script defer src="/__l5e/events.js" data-commit-sha="${MAIN}" data-x="1"></script>`;
   assert.equal(lovableCommit(page), MAIN);
   assert.equal(lovableCommit("<html></html>"), null);
+});
+
+test("click tracking and session recording are read from Lovable's script tag", () => {
+  const page = (attributes) => `<script defer src="/__l5e/events.1.js" ${attributes}></script>`;
+  assert.deepEqual(trackingOn(page('data-consent="1"')), []);
+  assert.deepEqual(trackingOn(page('data-autocapture="0" data-replay-sample-rate="0"')), []);
+  assert.deepEqual(trackingOn(page('data-autocapture="1" data-consent="1"')), ["click tracking"]);
+  assert.deepEqual(trackingOn(page('data-replay-sample-rate="0.1"')), ["session recording"]);
+  assert.deepEqual(trackingOn(page('data-autocapture="1" data-replay-crash-sample-rate="1"')), [
+    "click tracking",
+    "session recording",
+  ]);
 });
