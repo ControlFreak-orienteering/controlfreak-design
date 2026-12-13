@@ -1,6 +1,6 @@
 {
   "name": "controlfreak-design",
-  "version": "0.25.1",
+  "version": "0.26.0",
   "description": "Shared look for the ControlFreak family of orienteering apps: colour tokens, Tailwind theme, font, logo, icons, the start screen, the credit with the authors, the family's languages, and the family header and footer.",
   "license": "MIT",
   "author": "Henrik Flordal",
@@ -47,6 +47,10 @@
     "./family": {
       "types": "./dist/family/index.d.ts",
       "default": "./dist/family/index.js"
+    },
+    "./pdf-text": {
+      "types": "./dist/pdf-text/index.d.ts",
+      "default": "./dist/pdf-text/index.js"
     },
     "./family.css": "./css/family.css",
     "./feedback": {

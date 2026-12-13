@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  localPaper,
   HTML_LANG,
   LANGS,
   LANG_LABELS,
@@ -49,4 +50,13 @@ test("a browser's list is read in order, and a stored choice wins", () => {
   assert.equal(resolveLang(["en"], "xx"), "en");
   assert.equal(isLang("no"), true);
   assert.equal(isLang("nb"), false);
+});
+
+test("the paper follows the clock's time zone", () => {
+  for (const zone of ["America/Toronto", "America/Argentina/Ushuaia", "America/Indiana/Knox", "US/Pacific", "Pacific/Honolulu"]) {
+    assert.equal(localPaper(zone), zone.includes("Argentina") ? "a4" : "letter", zone);
+  }
+  for (const zone of ["Europe/Stockholm", "America/Sao_Paulo", "America/Nuuk", "Australia/Sydney", "UTC", ""]) {
+    assert.equal(localPaper(zone), "a4", zone);
+  }
 });
