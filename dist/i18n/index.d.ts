@@ -56,3 +56,13 @@ export declare function resolveLang(preferred: readonly string[], stored: unknow
  * that lack `languages`; empty where there is no browser (on the server).
  */
 export declare function browserLanguages(): readonly string[];
+/** The papers an ordinary printer holds: A4, or Letter in North America. */
+export type LocalPaper = "a4" | "letter";
+/**
+ * The paper in the printers where the user is: Letter in the American zones, Hawaii and the
+ * Philippines, else A4. Read from the clock's time zone and not from the language, since
+ * many browsers in Europe are set to American English.
+ *
+ * @param timeZone - The zone's name; the computer's own when not given.
+ */
+export declare function localPaper(timeZone?: string | undefined): LocalPaper;

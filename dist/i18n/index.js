@@ -115,3 +115,31 @@ export function browserLanguages() {
         return [];
     return navigator.languages ?? (navigator.language ? [navigator.language] : []);
 }
+/**
+ * American zones where A4 is the paper: Argentina, Bolivia, Brazil, Ecuador, the Guianas,
+ * Paraguay, Peru, Uruguay, Greenland and the French islands. By the last part of the name,
+ * since the older names lack the country ("America/Buenos_Aires").
+ */
+const A4_ZONES = /^America\/(?:Argentina\/.+|(?:Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario|La_Paz|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Acre|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo|Guayaquil|Cayenne|Guyana|Paramaribo|Asuncion|Lima|Montevideo|Danmarkshavn|Godthab|Nuuk|Scoresbysund|Thule|Guadeloupe|Marigot|Martinique|Miquelon|St_Barthelemy))$/;
+/**
+ * The paper in the printers where the user is: Letter in the American zones, Hawaii and the
+ * Philippines, else A4. Read from the clock's time zone and not from the language, since
+ * many browsers in Europe are set to American English.
+ *
+ * @param timeZone - The zone's name; the computer's own when not given.
+ */
+export function localPaper(timeZone = computerTimeZone()) {
+    if (!timeZone)
+        return "a4";
+    if (/^(?:Pacific\/Honolulu|Asia\/Manila|US\/.+|Canada\/.+)$/.test(timeZone))
+        return "letter";
+    return timeZone.startsWith("America/") && !A4_ZONES.test(timeZone) ? "letter" : "a4";
+}
+function computerTimeZone() {
+    try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone;
+    }
+    catch {
+        return undefined;
+    }
+}

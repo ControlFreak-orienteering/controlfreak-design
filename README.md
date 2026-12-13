@@ -310,6 +310,8 @@ langPath("en", "help"); // "/en/help"; Swedish is the start page, "/help"
 - `isLang`, `langPath`, `langForPath`, `matchBrowserLang`, `browserLanguages` and
   `resolveLang` (a stored choice wins, then the browser's list in order, then a fallback
   that is Swedish unless the app says otherwise).
+- `localPaper()` is `"letter"` in North America and `"a4"` elsewhere, from the computer's
+  time zone, for the PDFs an app makes itself.
 
 ## Family header and footer
 
